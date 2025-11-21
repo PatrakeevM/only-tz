@@ -1,0 +1,52 @@
+@use "./vars" as *;
+
+.container {
+  position: relative;
+  max-width: 1440px;
+  height: 98vh;
+  margin: 0 auto;
+  border-left: 1px solid $border;
+  border-right: 1px solid $border;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background-color: $border;
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%);
+  height: 1px;
+  background-color: $border;
+}
+
+.title-box {
+  position: absolute;
+  top: 170px;
+  display: flex;
+  align-items: center;
+  gap: 70px;
+
+  h1 {
+    color: $text-blue;
+    font-size: 56px;
+    max-width: 350px;
+  }
+}
+
+.accent {
+  background: linear-gradient(#3877ee, #ef5da8);
+  height: 120px;
+  width: 4px;
+}
