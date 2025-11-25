@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 import "./CircleSwitcher.scss";
@@ -6,7 +6,15 @@ import "./CircleSwitcher.scss";
 const APP_BG_COLOR = "rgba(244, 245, 249, 1)";
 const TEXT_BLUE_COLOR = "rgba(66, 86, 122, 1)";
 
-const CircleSwitcher = () => {
+interface CircleSwitcherProps {
+  onDotClick: (i: number) => void;
+  activeIndex: number;
+}
+
+const CircleSwitcher: React.FC<CircleSwitcherProps> = ({
+  activeIndex,
+  onDotClick,
+}) => {
   const circleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -54,7 +62,6 @@ const CircleSwitcher = () => {
     };
 
     dots.forEach((dot, index) => {
-
       if (index === 5) return;
 
       const span = dot.querySelector("span");
@@ -77,32 +84,35 @@ const CircleSwitcher = () => {
   return (
     <>
       <div className="circle" ref={circleRef}>
-        <div className="dot">
+        <div
+          className={`dot ${activeIndex === 0 ? "dot--active" : ""}`}
+          onClick={() => onDotClick(0)}
+        >
           <div className="dot__inner">
             <span>1</span>
           </div>
         </div>
-        <div className="dot">
+        <div className={`dot ${activeIndex === 1 ? 'dot--active' : ''}`} onClick={() => onDotClick(1)}>
           <div className="dot__inner">
             <span>2</span>
           </div>
         </div>
-        <div className="dot">
+        <div className={`dot ${activeIndex === 2 ? 'dot--active' : ''}`} onClick={() => onDotClick(2)}>
           <div className="dot__inner">
             <span>3</span>
           </div>
         </div>
-        <div className="dot">
+        <div className={`dot ${activeIndex === 3 ? 'dot--active' : ''}`} onClick={() => onDotClick(3)}>
           <div className="dot__inner">
             <span>4</span>
           </div>
         </div>
-        <div className="dot">
+        <div className={`dot ${activeIndex === 4 ? 'dot--active' : ''}`} onClick={() => onDotClick(4)}>
           <div className="dot__inner">
             <span>5</span>
           </div>
         </div>
-        <div className="dot dot--active">
+        <div className={`dot ${activeIndex === 5 ? 'dot--active' : ''}`} onClick={() => onDotClick(5)}>
           <div className="dot__inner">
             <span>6</span>
           </div>

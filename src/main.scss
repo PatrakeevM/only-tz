@@ -2,6 +2,8 @@
 
 .container {
   position: relative;
+  display: flex;
+  flex-direction: column;
   max-width: 1440px;
   height: 98vh;
   margin: 0 auto;
