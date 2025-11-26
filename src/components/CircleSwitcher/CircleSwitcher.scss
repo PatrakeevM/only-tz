@@ -13,72 +13,36 @@
 
   transform: translate(-50%, -50%);
 
+  @media (max-width: 1024px) {
+    width: 320px;
+    height: 320px;
+  }
+
+  @media (max-width: 768px) {
+    width: 260px;
+    height: 260px;
+  }
+
   .dot {
     position: absolute;
     cursor: pointer;
+    transform: translate(-50%, -50%);
 
     .dot__inner {
       width: 6px;
       height: 6px;
       background-color: $text-blue;
       border-radius: 50%;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
     }
 
     span {
       opacity: 0;
       font-size: 20px;
       color: $text-blue;
-      position: static;
-      transform: none;
-    }
-  }
-
-  & > .dot:nth-of-type(1) {
-    top: 49.5%;
-    right: 0%;
-  }
-
-  & > .dot:nth-of-type(2) {
-    bottom: 9%;
-    right: 21%;
-  }
-
-  & > .dot:nth-of-type(3) {
-    bottom: 9%;
-    left: 21%;
-  }
-
-  & > .dot:nth-of-type(4) {
-    top: 49.5%;
-    left: 0%;
-  }
-
-  & > .dot:nth-of-type(5) {
-    top: 9%;
-    left: 21%;
-  }
-
-  & > .dot:nth-of-type(6) {
-    top: 9%;
-    right: 21%;
-
-    .dot__inner {
-      width: 50px;
-      height: 50px;
-      background-color: $app-bg;
-      border: 1px solid $text-blue;
-      transform: translate(-50%, -50%);
-    }
-
-    span {
-      opacity: 1;
     }
   }
 }
@@ -100,5 +64,15 @@
 
   .year-second {
     color: $year-2;
+  }
+
+  @media (max-width: 1024px) {
+    font-size: 100px;
+    gap: 60px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 56px;
+    gap: 30px;
   }
 }

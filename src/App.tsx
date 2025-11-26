@@ -3,12 +3,21 @@ import React, { useState } from "react";
 import "./main.scss";
 import CircleSwitcher from "./components/CircleSwitcher";
 import SwiperDate from "./components/SwiperDate";
+import { stagesData } from "./data/stagesData";
 
 const App: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(5);
+  const [activeStage, setActiveStage] = useState(0);
 
-  const handleDotClick = (index: number) => {
-    setActiveIndex(index);
+  const handleStageChange = (stage: number) => {
+    setActiveStage(stage);
+  };
+
+  const handleNext = () => {
+    setActiveStage((prev) => (prev < 5 ? prev + 1 : prev));
+  };
+
+  const handlePrev = () => {
+    setActiveStage((prev) => (prev > 0 ? prev - 1 : prev));
   };
 
   return (
@@ -17,8 +26,16 @@ const App: React.FC = () => {
         <div className="accent"></div>
         <h1>Исторические даты</h1>
       </div>
-      <CircleSwitcher onDotClick={handleDotClick} activeIndex={activeIndex} />
-      <SwiperDate />
+      <CircleSwitcher 
+        activeStage={activeStage} 
+        onStageChange={handleStageChange}
+        stagesData={stagesData}
+      />
+      <SwiperDate 
+        activeStage={activeStage}
+        onNext={handleNext}
+        onPrev={handlePrev}
+      />
     </div>
   );
 };

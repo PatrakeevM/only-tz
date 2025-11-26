@@ -1,86 +1,106 @@
-import React, { useState, useRef, useEffect } from "react";
-import { Swiper, SwiperSlide, SwiperClass, useSwiper } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import React, { useEffect, useState, useRef } from "react";
+import gsap from "gsap";
+import { Swiper, SwiperSlide, SwiperClass } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { stagesData } from "../../data/stagesData";
 
 import "swiper/css";
 import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "./Swiper.scss";
 
-const slidesData = [
-  {
-    id: 0,
-    year: "2015",
-    title: "Частное солнечное затмение...",
-    content: "13 сентября частное солнечное затмение, видимое в Южной Африке и части Антарктиды",
-  },
-  {
-    id: 1,
-    year: "2016",
-    title: "Телескоп «Хаббл»...",
-    content: "Телескоп «Хаббл» обнаружил самую удаленную из всех обнаруженных галактик...",
-  },
-  {
-    id: 2,
-    year: "2017",
-    title: "Компания Тесла...",
-    content: "Компания Тесла официально представила первый в мире электрический грузовик Tesla Semi",
-  },
-  { id: 3, year: "2018", title: "Заголовок 4", content: "Текст 4" },
-  { id: 4, year: "2019", title: "Заголовок 5", content: "Текст 5" },
-  { id: 5, year: "2020", title: "Заголовок 6", content: "Текст 6" },
-];
+interface SwiperDateProps {
+  activeStage: number;
+  onNext: () => void;
+  onPrev: () => void;
+}
 
-const SwiperNavButtons = () => {
-  const swiper = useSwiper();
-
-  return (
-    <div className="swiper-nav-btns">
-      <button onClick={() => swiper.slidePrev()}></button>
-      <button onClick={() => swiper.slideNext()}></button>
-    </div>
+const SwiperDate: React.FC<SwiperDateProps> = ({
+  activeStage,
+  onNext,
+  onPrev,
+}) => {
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
   );
-};
-
-
-const SwiperDate = () => {
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const swiperWrapperRef = useRef<HTMLDivElement | null>(null);
+  const currentStageEvents = stagesData[activeStage].events;
 
   useEffect(() => {
     if (swiperInstance) {
-        swiperInstance.on('slideChange', () => {
-            setActiveIndex(swiperInstance.activeIndex);
-        });
+      swiperInstance.slideTo(0);
     }
-  }, [swiperInstance]);
 
+    if (swiperWrapperRef.current) {
+      const slides = swiperWrapperRef.current.querySelectorAll(".swiper-slide");
+      gsap.fromTo(
+        slides,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
+        }
+      );
+    }
+  }, [activeStage, swiperInstance]);
+
+  const formatNumber = (num: number) => {
+    return num < 10 ? `0${num}` : `${num}`;
+  };
 
   return (
-    <div className="slider-wrapper">
-      <div className="title-box">
-        <div className="accent"></div>
-        <h1>Исторические даты</h1>
+    <div className="slider-wrapper" ref={swiperWrapperRef}>
+      <div className="swiper-header">
+        <div className="swiper-pagination">
+          {formatNumber(activeStage + 1)}/{formatNumber(stagesData.length)}
+        </div>
+        <div className="swiper-nav-btns">
+          <ChevronLeft
+            className={`swiper-nav-btn swiper-nav-btn-prev ${activeStage === 0 ? 'disabled' : ''}`}
+            onClick={activeStage === 0 ? undefined : onPrev}
+          />
+          <ChevronRight
+            className={`swiper-nav-btn swiper-nav-btn-next ${activeStage === stagesData.length - 1 ? 'disabled' : ''}`}
+            onClick={activeStage === stagesData.length - 1 ? undefined : onNext}
+          />
+        </div>
       </div>
 
       <Swiper
-        modules={[Navigation, Pagination]}
-        spaceBetween={0}
-        slidesPerView={1}
+        modules={[Navigation]}
+        spaceBetween={80}
+        slidesPerView={3}
         onSwiper={setSwiperInstance}
+        allowTouchMove={false}
+        watchOverflow={true}
         className="swiper-main"
+        breakpoints={{
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 40,
+          },
+          1200: {
+            slidesPerView: 3,
+            spaceBetween: 80,
+          },
+        }}
       >
-        {slidesData.map((slide) => (
-          <SwiperSlide key={slide.id}>
-            <div className="slide-content">
-              <p className="slide-year">{slide.year}</p>
-              <div className="slide-details">
-                <h3>{slide.title}</h3>
-                <p>{slide.content}</p>
-              </div>
+        {currentStageEvents.map((event, index) => (
+          <SwiperSlide key={index}>
+            <div className="event-card">
+              <div className="event-year">{event.year}</div>
+              <div className="event-content">{event.content}</div>
             </div>
           </SwiperSlide>
         ))}
-        <SwiperNavButtons />
       </Swiper>
     </div>
   );
