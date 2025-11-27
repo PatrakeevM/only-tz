@@ -1,0 +1,82 @@
+@use "../../vars" as *;
+
+.circle {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 100;
+  width: 400px;
+  height: 400px;
+  background-color: transparent;
+  border: 1px solid rgba(66, 86, 122, 0.2);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  .dot {
+    position: absolute;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+
+    .dot__inner {
+      width: 6px;
+      height: 6px;
+      background-color: $text-blue;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    span {
+      opacity: 0;
+      font-size: 20px;
+      color: $text-blue;
+    }
+  }
+}
+
+.years {
+  position: absolute;
+  top: 45%;
+  left: 49.5%;
+  z-index: 5;
+  display: flex;
+  gap: 83px;
+  font-size: 140px;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+
+  .year-first {
+    color: $year-1;
+  }
+
+  .year-second {
+    color: $year-2;
+  }
+}
+
+@media (max-width: 480px) {
+  .circle {
+    display: none;
+  }
+
+  .years {
+    width: 90%;
+    font-size: 56px;
+    margin-top: -70px;
+    justify-content: space-between;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -70%;
+      transform: translateY(-50%);
+      height: 1px;
+      background-color: rgba(199, 205, 217, 1);
+    }
+  }
+}
