@@ -52,56 +52,101 @@ const SwiperDate: React.FC<SwiperDateProps> = ({
     return num < 10 ? `0${num}` : `${num}`;
   };
 
+  const handlePaginationClick = (index: number) => {
+    const diff = index - activeStage;
+    if (diff > 0) {
+      for (let i = 0; i < diff; i++) {
+        onNext();
+      }
+    } else if (diff < 0) {
+      for (let i = 0; i < Math.abs(diff); i++) {
+        onPrev();
+      }
+    }
+  };
+
   return (
     <div className="slider-wrapper" ref={swiperWrapperRef}>
       <div className="swiper-header">
-        <div className="swiper-pagination">
-          {formatNumber(activeStage + 1)}/{formatNumber(stagesData.length)}
+        <div className="swiper-header-left">
+          <div className="swiper-pagination-text">
+            {formatNumber(activeStage + 1)}/{formatNumber(stagesData.length)}
+          </div>
+          <div className="swiper-nav-btns">
+            <button
+              className={`swiper-nav-btn swiper-nav-btn-prev ${activeStage === 0 ? 'disabled' : ''}`}
+              onClick={activeStage === 0 ? undefined : onPrev}
+              disabled={activeStage === 0}
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              className={`swiper-nav-btn swiper-nav-btn-next ${activeStage === stagesData.length - 1 ? 'disabled' : ''}`}
+              onClick={activeStage === stagesData.length - 1 ? undefined : onNext}
+              disabled={activeStage === stagesData.length - 1}
+            >
+              <ChevronRight />
+            </button>
+          </div>
         </div>
-        <div className="swiper-nav-btns">
-          <ChevronLeft
-            className={`swiper-nav-btn swiper-nav-btn-prev ${activeStage === 0 ? 'disabled' : ''}`}
-            onClick={activeStage === 0 ? undefined : onPrev}
-          />
-          <ChevronRight
-            className={`swiper-nav-btn swiper-nav-btn-next ${activeStage === stagesData.length - 1 ? 'disabled' : ''}`}
-            onClick={activeStage === stagesData.length - 1 ? undefined : onNext}
-          />
+        <div className="swiper-pagination-custom">
+          {stagesData.map((_, index) => (
+            <span
+              key={index}
+              className={`swiper-pagination-bullet ${index === activeStage ? 'swiper-pagination-bullet-active' : ''}`}
+              onClick={() => handlePaginationClick(index)}
+            />
+          ))}
         </div>
       </div>
 
-      <Swiper
-        modules={[Navigation]}
-        spaceBetween={80}
-        slidesPerView={3}
-        onSwiper={setSwiperInstance}
-        allowTouchMove={false}
-        watchOverflow={true}
-        className="swiper-main"
-        breakpoints={{
-          320: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          768: {
-            slidesPerView: 2,
-            spaceBetween: 40,
-          },
-          1200: {
-            slidesPerView: 3,
-            spaceBetween: 80,
-          },
-        }}
-      >
-        {currentStageEvents.map((event, index) => (
-          <SwiperSlide key={index}>
-            <div className="event-card">
-              <div className="event-year">{event.year}</div>
-              <div className="event-content">{event.content}</div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <div className="swiper-container">
+        <Swiper
+          modules={[Navigation]}
+          spaceBetween={80}
+          slidesPerView={3}
+          onSwiper={setSwiperInstance}
+          allowTouchMove={true}
+          watchOverflow={true}
+          className="swiper-main"
+          navigation={{
+            prevEl: '.swiper-events-button-prev',
+            nextEl: '.swiper-events-button-next',
+          }}
+          breakpoints={{
+            320: {
+              slidesPerView: 1.5,
+              spaceBetween: 20,
+              allowTouchMove: true,
+            },
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 40,
+              allowTouchMove: false,
+            },
+            1200: {
+              slidesPerView: 3,
+              spaceBetween: 80,
+              allowTouchMove: false,
+            },
+          }}
+        >
+          {currentStageEvents.map((event, index) => (
+            <SwiperSlide key={index}>
+              <div className="event-card">
+                <div className="event-year">{event.year}</div>
+                <div className="event-content">{event.content}</div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <button className="swiper-events-button-prev">
+          <ChevronLeft />
+        </button>
+        <button className="swiper-events-button-next">
+          <ChevronRight />
+        </button>
+      </div>
     </div>
   );
 };

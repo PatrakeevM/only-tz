@@ -13,16 +13,6 @@
 
   transform: translate(-50%, -50%);
 
-  @media (max-width: 1024px) {
-    width: 320px;
-    height: 320px;
-  }
-
-  @media (max-width: 768px) {
-    width: 260px;
-    height: 260px;
-  }
-
   .dot {
     position: absolute;
     cursor: pointer;
@@ -65,14 +55,28 @@
   .year-second {
     color: $year-2;
   }
+}
 
-  @media (max-width: 1024px) {
-    font-size: 100px;
-    gap: 60px;
+@media (max-width: 480px) {
+  .circle {
+    display: none;
   }
 
-  @media (max-width: 768px) {
+  .years {
+    width: 90%;
     font-size: 56px;
-    gap: 30px;
+    margin-top: -70px;
+    justify-content: space-between;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -70%;
+      transform: translateY(-50%);
+      height: 1px;
+      background-color: rgba(199, 205, 217, 1);
+    }
   }
 }
